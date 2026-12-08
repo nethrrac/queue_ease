@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var EMAIL_KEY = "queueease_logged_email";
     var ADMIN_KEY = "queueease_admin_logged";
 
-    var API_URL = "http://localhost:3000/api/tokens";
+    var API_URL = "https://queueease-olive.vercel.app/api/tokens";
 
     // 3. COMMON FUNCTIONS
 
