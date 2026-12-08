@@ -1,0 +1,290 @@
+
+/* =========================================
+   QUEUEEASE - MAIN STYLESHEET
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 30px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #F7F1F0;
+  color: #262220;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  padding: 35px;
+  background: #ffffff;
+  border: 1px solid #C3A6A0;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(38, 34, 32, 0.10);
+}
+
+.brand {
+  margin-bottom: 8px;
+  color: #A15C38;
+  font-size: 34px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.tagline {
+  margin-top: 0;
+  margin-bottom: 28px;
+  color: #6e625e;
+  text-align: center;
+  line-height: 1.5;
+}
+
+h2 {
+  margin-top: 8px;
+  color: #A15C38;
+  text-align: center;
+}
+
+h3 {
+  margin-top: 28px;
+  color: #A15C38;
+}
+
+p {
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Tabs */
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #C3A6A0;
+  border-radius: 8px;
+  background: #F7F1F0;
+  color: #262220;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #A15C38;
+  color: #ffffff;
+  border-color: #A15C38;
+}
+
+/* Forms */
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin: 12px 0 7px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #C3A6A0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #262220;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #A15C38;
+  box-shadow: 0 0 0 2px rgba(161, 92, 56, 0.12);
+}
+
+/* Buttons */
+
+button {
+  font-family: inherit;
+  transition: 0.2s ease;
+}
+
+.main,
+.second {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.main {
+  background: #A15C38;
+  color: #ffffff;
+}
+
+.main:hover {
+  background: #874a2d;
+}
+
+.second {
+  background: #C3A6A0;
+  color: #262220;
+}
+
+.second:hover {
+  background: #b3918a;
+}
+
+/* Messages */
+
+.message {
+  min-height: 20px;
+  margin-top: 12px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.success {
+  color: #267344;
+}
+
+.error {
+  color: #b3261e;
+}
+
+.hint {
+  margin-top: 20px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #F7F1F0;
+  color: #6e625e;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Links */
+
+.link-text {
+  display: block;
+  margin-top: 22px;
+  color: #A15C38;
+  text-align: center;
+  text-decoration: none;
+}
+
+.link-text:hover {
+  text-decoration: underline;
+}
+
+/* Dashboard status boxes */
+
+.status-box {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.status-item {
+  flex: 1;
+  min-width: 0;
+  padding: 17px 10px;
+  border: 1px solid #C3A6A0;
+  border-radius: 10px;
+  background: #F7F1F0;
+  text-align: center;
+}
+
+.status-item span {
+  display: block;
+  margin-bottom: 10px;
+  color: #6e625e;
+  font-size: 13px;
+}
+
+.status-item strong {
+  display: block;
+  color: #A15C38;
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+
+/* Alert */
+
+.alert {
+  margin: 16px 0;
+  padding: 12px;
+  border: 1px solid #C3A6A0;
+  border-radius: 8px;
+  background: #F7F1F0;
+  color: #874a2d;
+  text-align: center;
+}
+
+/* Waiting list */
+
+.waiting-list {
+  padding-left: 22px;
+}
+
+.waiting-list li {
+  margin: 8px 0;
+  padding: 11px;
+  border: 1px solid #C3A6A0;
+  border-radius: 8px;
+  background: #F7F1F0;
+  overflow-wrap: anywhere;
+}
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+  body {
+    padding: 18px 12px;
+    align-items: flex-start;
+  }
+
+  .card {
+    padding: 24px 18px;
+  }
+
+  .brand {
+    font-size: 30px;
+  }
+
+  .status-box {
+    gap: 7px;
+  }
+
+  .status-item {
+    padding: 14px 6px;
+  }
+
+  .status-item span {
+    font-size: 11px;
+  }
+
+  .status-item strong {
+    font-size: 21px;
+  }
+}

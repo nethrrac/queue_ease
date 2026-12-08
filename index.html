@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QueueEase</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="card">
+
+    <div class="brand">QueueEase</div>
+    <p class="tagline">Get your token online and skip the standing around.</p>
+
+    <!-- USER LOGIN AND REGISTER -->
+    <section id="authSection">
+
+      <div class="tabs">
+        <button type="button" class="tab active" id="loginTab">Log in</button>
+        <button type="button" class="tab" id="registerTab">Register</button>
+      </div>
+
+      <form id="loginForm">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+        <button type="submit" class="main">Log in</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <label for="regName">Full name</label>
+        <input type="text" id="regName" placeholder="Enter your full name" required>
+
+        <label for="regEmail">Email</label>
+        <input type="email" id="regEmail" placeholder="Enter your email" required>
+
+        <label for="regPassword">Password (at least 6 characters)</label>
+        <input type="password" id="regPassword" minlength="6" placeholder="Create a password" required>
+
+        <button type="submit" class="main">Create account</button>
+      </form>
+
+      <div id="message" class="message" aria-live="polite"></div>
+
+      <a href="#" class="link-text" id="showAdminLogin">Admin login</a>
+    </section>
+
+    <!-- ADMIN LOGIN -->
+    <section id="adminLoginSection" class="hidden">
+      <h2>Admin Login</h2>
+      <p>Log in to manage the queue.</p>
+
+      <form id="adminLoginForm">
+        <label for="adminEmail">Admin email</label>
+        <input type="email" id="adminEmail" required>
+
+        <label for="adminPassword">Password</label>
+        <input type="password" id="adminPassword" required>
+
+        <button type="submit" class="main">Log in as admin</button>
+      </form>
+
+      <div id="adminMessage" class="message" aria-live="polite"></div>
+
+      <p class="hint">Demo admin: admin@queueease.com / admin123</p>
+
+      <a href="#" class="link-text" id="backToUser">Back to user login</a>
+    </section>
+
+    <!-- USER TOKEN DASHBOARD -->
+    <section id="tokenSection" class="hidden">
+      <h2 id="welcomeText">Welcome!</h2>
+      <p>Take a token and we will tell you when your turn is near.</p>
+
+      <div id="alertBox" class="alert hidden" aria-live="polite"></div>
+
+      <div class="status-box">
+        <div class="status-item">
+          <span>Now serving</span>
+          <strong id="nowServing">-</strong>
+        </div>
+
+        <div class="status-item">
+          <span>Your token</span>
+          <strong id="myToken">-</strong>
+        </div>
+
+        <div class="status-item">
+          <span>People ahead</span>
+          <strong id="peopleAhead">-</strong>
+        </div>
+      </div>
+
+      <div class="status-box">
+        <div class="status-item">
+          <span>Tokens before yours</span>
+          <strong id="tokensBefore">-</strong>
+        </div>
+
+        <div class="status-item">
+          <span>Your visits here</span>
+          <strong id="visitCount">0</strong>
+        </div>
+      </div>
+
+      <button type="button" class="main" id="getTokenBtn">Get my token</button>
+      <button type="button" class="second hidden" id="cancelBtn">Cancel my token</button>
+      <button type="button" class="second" id="logoutBtn">Log out</button>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="dashboardSection" class="hidden">
+      <h2>Queue Dashboard</h2>
+      <p>Call the next person when the counter is free.</p>
+
+      <div class="status-box">
+        <div class="status-item">
+          <span>Now serving</span>
+          <strong id="adminNowServing">-</strong>
+        </div>
+
+        <div class="status-item">
+          <span>People waiting</span>
+          <strong id="waitingCount">0</strong>
+        </div>
+      </div>
+
+      <button type="button" class="main" id="callNextBtn">Call next</button>
+      <button type="button" class="second hidden" id="completeBtn">Complete current token</button>
+
+      <div id="dashMessage" class="message" aria-live="polite"></div>
+
+      <h3>Waiting List</h3>
+      <ul class="waiting-list" id="waitingList"></ul>
+
+      <button type="button" class="second" id="adminLogoutBtn">Log out</button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
