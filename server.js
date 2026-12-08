@@ -3,6 +3,7 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 const supabase = require("./supabase");
 
 const app = express();
@@ -12,12 +13,21 @@ app.use(express.json());
 
 const TABLE = "queue_tokens";
 
-// 1. Test server
+// 1. Display QueueEase homepage
 app.get("/", (req, res) => {
-    res.send("QueueEase Server is Running!");
+    res.sendFile(path.join(__dirname, "index.html"));
 });
 
-// 2. Get all tokens
+// 2. Serve frontend CSS and JavaScript
+app.get("/style.css", (req, res) => {
+    res.sendFile(path.join(__dirname, "style.css"));
+});
+
+app.get("/script.js", (req, res) => {
+    res.sendFile(path.join(__dirname, "script.js"));
+});
+
+// 3. Get all tokens
 app.get("/api/tokens", async (req, res) => {
     const { data, error } = await supabase
         .from(TABLE)
@@ -31,7 +41,7 @@ app.get("/api/tokens", async (req, res) => {
     res.json(data);
 });
 
-// 3. Generate a token
+// 4. Generate a token
 app.post("/api/tokens", async (req, res) => {
     const customer_name = String(req.body.customer_name || "")
         .trim()
@@ -45,7 +55,6 @@ app.post("/api/tokens", async (req, res) => {
         });
     }
 
-    // Check for an existing active token
     const { data: existingTokens, error: checkError } = await supabase
         .from(TABLE)
         .select("*")
@@ -63,7 +72,6 @@ app.post("/api/tokens", async (req, res) => {
         return res.json([existingToken]);
     }
 
-    // Find the latest token number
     const { data: latestToken, error: fetchError } = await supabase
         .from(TABLE)
         .select("token_number")
@@ -78,12 +86,11 @@ app.post("/api/tokens", async (req, res) => {
         ? latestToken[0].token_number + 1
         : 1;
 
-    // Insert token
     const { data, error } = await supabase
         .from(TABLE)
         .insert([{
-            customer_name: customer_name,
-            phone: phone,
+            customer_name,
+            phone,
             token_number: nextToken,
             status: "waiting"
         }])
@@ -96,7 +103,7 @@ app.post("/api/tokens", async (req, res) => {
     res.json(data);
 });
 
-// 4. Cancel a user's waiting token
+// 5. Cancel a user's waiting token
 app.post("/api/tokens/cancel", async (req, res) => {
     const customer_name = String(req.body.customer_name || "")
         .trim()
@@ -141,7 +148,7 @@ app.post("/api/tokens/cancel", async (req, res) => {
     res.json(data);
 });
 
-// 5. Admin calls the next waiting token
+// 6. Admin calls the next waiting token
 app.post("/api/tokens/call-next", async (req, res) => {
     const { data: currentTokens, error: currentError } = await supabase
         .from(TABLE)
@@ -191,7 +198,7 @@ app.post("/api/tokens/call-next", async (req, res) => {
     res.json(data);
 });
 
-// 6. Admin completes the currently serving token
+// 7. Admin completes the currently serving token
 app.post("/api/tokens/complete", async (req, res) => {
     const { data: servingTokens, error: findError } = await supabase
         .from(TABLE)
@@ -226,9 +233,13 @@ app.post("/api/tokens/complete", async (req, res) => {
     res.json(data);
 });
 
-// 7. Start server
-const PORT = 3000;
+// 8. Start locally or export to Vercel
+if (require.main === module) {
+    const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-    console.log(`QueueEase server running at http://localhost:${PORT}`);
-});
+    app.listen(PORT, () => {
+        console.log(`QueueEase server running at http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;
